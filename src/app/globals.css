@@ -1,11 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
 
 @theme {
   --color-brand-lime: #C8FF00;
   --color-brand-void: #0D0D0D;
   --color-brand-void-deep: #030712;
-  --font-sans: 'Montserrat', sans-serif;
+  --font-sans: var(--font-montserrat), 'Montserrat', sans-serif;
   --color-background: var(--brand-void);
   --color-foreground: #FFFFFF;
 }
@@ -27,4 +26,13 @@ body {
 ::-webkit-scrollbar {
   width: 0px;
   background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
